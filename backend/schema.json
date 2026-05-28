@@ -1,0 +1,82 @@
+{
+  "tables": {
+    "students": {
+      "columns": ["id", "name", "age", "marks", "department", "email"],
+      "foreign_keys": {
+        "department": { "ref_table": "departments", "ref_col": "name" }
+      },
+      "data": [
+        { "id": 1, "name": "Alice",   "age": 20, "marks": 92, "department": "CSE",  "email": "alice@uni.edu" },
+        { "id": 2, "name": "Bob",     "age": 22, "marks": 75, "department": "ECE",  "email": "bob@uni.edu" },
+        { "id": 3, "name": "Charlie", "age": 21, "marks": 88, "department": "CSE",  "email": "charlie@uni.edu" },
+        { "id": 4, "name": "Diana",   "age": 23, "marks": 60, "department": "MECH", "email": "diana@uni.edu" },
+        { "id": 5, "name": "Eve",     "age": 20, "marks": 95, "department": "CSE",  "email": "eve@uni.edu" },
+        { "id": 6, "name": "Frank",   "age": 24, "marks": 55, "department": "CIVIL","email": "frank@uni.edu" },
+        { "id": 7, "name": "Grace",   "age": 21, "marks": 83, "department": "ECE",  "email": "grace@uni.edu" },
+        { "id": 8, "name": "Hank",    "age": 22, "marks": 70, "department": "MECH", "email": "hank@uni.edu" }
+      ]
+    },
+    "employees": {
+      "columns": ["id", "name", "salary", "department_id", "hire_date", "email", "manager_id"],
+      "foreign_keys": {
+        "department_id": { "ref_table": "departments", "ref_col": "id" },
+        "manager_id":    { "ref_table": "employees",   "ref_col": "id" }
+      },
+      "data": [
+        { "id": 1, "name": "John",    "salary": 75000, "department_id": 1, "hire_date": "2020-01-15", "email": "john@corp.com",    "manager_id": null },
+        { "id": 2, "name": "Sarah",   "salary": 55000, "department_id": 2, "hire_date": "2021-03-20", "email": "sarah@corp.com",   "manager_id": 1 },
+        { "id": 3, "name": "Mike",    "salary": 85000, "department_id": 1, "hire_date": "2019-07-10", "email": "mike@corp.com",    "manager_id": 1 },
+        { "id": 4, "name": "Lisa",    "salary": 48000, "department_id": 3, "hire_date": "2022-05-01", "email": "lisa@corp.com",    "manager_id": 2 },
+        { "id": 5, "name": "David",   "salary": 92000, "department_id": 2, "hire_date": "2018-11-30", "email": "david@corp.com",   "manager_id": 1 },
+        { "id": 6, "name": "Emma",    "salary": 67000, "department_id": 4, "hire_date": "2021-09-14", "email": "emma@corp.com",    "manager_id": 3 },
+        { "id": 7, "name": "Carlos",  "salary": 43000, "department_id": 3, "hire_date": "2023-02-28", "email": "carlos@corp.com",  "manager_id": 4 },
+        { "id": 8, "name": "Priya",   "salary": 78000, "department_id": 1, "hire_date": "2020-06-22", "email": "priya@corp.com",   "manager_id": 1 }
+      ]
+    },
+    "departments": {
+      "columns": ["id", "name", "location", "budget", "head_count"],
+      "data": [
+        { "id": 1, "name": "Engineering",  "location": "Building A", "budget": 500000, "head_count": 30 },
+        { "id": 2, "name": "Marketing",    "location": "Building B", "budget": 200000, "head_count": 15 },
+        { "id": 3, "name": "HR",           "location": "Building C", "budget": 150000, "head_count": 10 },
+        { "id": 4, "name": "Finance",      "location": "Building A", "budget": 300000, "head_count": 12 }
+      ]
+    },
+    "orders": {
+      "columns": ["id", "customer_id", "amount", "status", "created_at", "product_id"],
+      "foreign_keys": {
+        "customer_id": { "ref_table": "customers", "ref_col": "id" },
+        "product_id":  { "ref_table": "products",  "ref_col": "id" }
+      },
+      "data": [
+        { "id": 1,  "customer_id": 1, "amount": 250.00,  "status": "delivered", "created_at": "2024-01-10", "product_id": 2 },
+        { "id": 2,  "customer_id": 2, "amount": 89.99,   "status": "pending",   "created_at": "2024-01-15", "product_id": 1 },
+        { "id": 3,  "customer_id": 1, "amount": 450.50,  "status": "delivered", "created_at": "2024-02-01", "product_id": 3 },
+        { "id": 4,  "customer_id": 3, "amount": 120.00,  "status": "shipped",   "created_at": "2024-02-14", "product_id": 1 },
+        { "id": 5,  "customer_id": 4, "amount": 75.00,   "status": "cancelled", "created_at": "2024-03-01", "product_id": 4 },
+        { "id": 6,  "customer_id": 2, "amount": 310.00,  "status": "delivered", "created_at": "2024-03-12", "product_id": 2 },
+        { "id": 7,  "customer_id": 5, "amount": 980.00,  "status": "pending",   "created_at": "2024-04-05", "product_id": 3 },
+        { "id": 8,  "customer_id": 3, "amount": 55.25,   "status": "delivered", "created_at": "2024-04-20", "product_id": 4 }
+      ]
+    },
+    "customers": {
+      "columns": ["id", "name", "email", "city", "age"],
+      "data": [
+        { "id": 1, "name": "Raj",     "email": "raj@mail.com",    "city": "Mumbai",    "age": 28 },
+        { "id": 2, "name": "Ananya",  "email": "ananya@mail.com", "city": "Delhi",     "age": 34 },
+        { "id": 3, "name": "Vikram",  "email": "vikram@mail.com", "city": "Bangalore", "age": 45 },
+        { "id": 4, "name": "Meera",   "email": "meera@mail.com",  "city": "Chennai",   "age": 29 },
+        { "id": 5, "name": "Arun",    "email": "arun@mail.com",   "city": "Hyderabad", "age": 38 }
+      ]
+    },
+    "products": {
+      "columns": ["id", "name", "price", "category", "stock"],
+      "data": [
+        { "id": 1, "name": "Pen",      "price": 15.00,  "category": "Stationery", "stock": 500 },
+        { "id": 2, "name": "Notebook", "price": 120.00, "category": "Stationery", "stock": 200 },
+        { "id": 3, "name": "Laptop",   "price": 850.00, "category": "Electronics","stock": 50  },
+        { "id": 4, "name": "Headset",  "price": 350.00, "category": "Electronics","stock": 80  }
+      ]
+    }
+  }
+}

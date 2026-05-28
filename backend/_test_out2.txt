@@ -1,0 +1,43 @@
+﻿Q: show me all students where marks greater than 80
+  TOKENS:
+    KEYWORD      'show'
+    KEYWORD      'me'
+    KEYWORD      'all'
+    IDENTIFIER   'students'
+    KEYWORD      'where'
+    IDENTIFIER   'marks'
+    KEYWORD      'greater'
+    KEYWORD      'than'
+    LITERAL      '80'
+  AST TABLE: students
+  AST COLS: ['*']
+  AST COND: ConditionNode(column='marks', operator=OperatorNode(value='>'), literal='80', table_qualifier=None)
+  AST JOIN: None
+
+Q: get name from employees where salary >= 50000
+  TOKENS:
+    KEYWORD      'get'
+    KEYWORD      'name'
+    KEYWORD      'from'
+    IDENTIFIER   'employees'
+    KEYWORD      'where'
+    IDENTIFIER   'salary'
+    OPERATOR     '>='
+    LITERAL      '50000'
+  PARSE ERR: Expected table name but got 'name'
+
+Q: show students join orders on students.id = orders.customer_id
+  TOKENS:
+    KEYWORD      'show'
+    IDENTIFIER   'students'
+    KEYWORD      'join'
+    IDENTIFIER   'orders'
+    KEYWORD      'on'
+    IDENTIFIER   'students.id'
+    OPERATOR     '='
+    IDENTIFIER   'orders.customer_id'
+  AST TABLE: students
+  AST COLS: ['*']
+  AST COND: None
+  AST JOIN: JoinNode(left_table=TableNode(name='students'), right_table=TableNode(name='orders'), left_col='students.id', right_col='orders.customer_id')
+
